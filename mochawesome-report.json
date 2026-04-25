@@ -1,0 +1,200 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-04-25T10:58:03.262Z",
+    "end": "2026-04-25T10:58:07.596Z",
+    "duration": 4334,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "52246a33-eab4-42d0-b03f-7dd6e8ff5ede",
+      "title": "",
+      "fullFile": "C:\\Users\\ADVAN\\Documents\\Maesa Q\\Tugas\\Maesa Sesi 10\\test\\untuk_test.js",
+      "file": "\\test\\untuk_test.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "1d060a44-8d01-4d67-9e6c-345188615a3d",
+          "title": "Login SauceDemo Test (Edge)",
+          "fullFile": "C:\\Users\\ADVAN\\Documents\\Maesa Q\\Tugas\\Maesa Sesi 10\\test\\untuk_test.js",
+          "file": "\\test\\untuk_test.js",
+          "beforeHooks": [
+            {
+              "title": "\"before all\" hook in \"Login SauceDemo Test (Edge)\"",
+              "fullTitle": "Login SauceDemo Test (Edge) \"before all\" hook in \"Login SauceDemo Test (Edge)\"",
+              "timedOut": false,
+              "duration": 1142,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "this.timeout(60000);\ndriver = await new Builder()\n    .forBrowser('MicrosoftEdge')\n    .build();\nawait driver.manage().setTimeouts({\n    implicit: 5000,\n    pageLoad: 10000,\n    script: 10000\n});",
+              "err": {},
+              "uuid": "742ff1ed-7a03-4755-9d23-4ad56467f927",
+              "parentUUID": "1d060a44-8d01-4d67-9e6c-345188615a3d",
+              "isHook": true,
+              "skipped": false
+            },
+            {
+              "title": "\"before each\" hook in \"Login SauceDemo Test (Edge)\"",
+              "fullTitle": "Login SauceDemo Test (Edge) \"before each\" hook in \"Login SauceDemo Test (Edge)\"",
+              "timedOut": false,
+              "duration": 104,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.get('https://www.saucedemo.com/');",
+              "err": {},
+              "uuid": "733afd38-dd29-4bb9-9aab-3f3f58980cf5",
+              "parentUUID": "1d060a44-8d01-4d67-9e6c-345188615a3d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "afterHooks": [
+            {
+              "title": "\"after all\" hook in \"Login SauceDemo Test (Edge)\"",
+              "fullTitle": "Login SauceDemo Test (Edge) \"after all\" hook in \"Login SauceDemo Test (Edge)\"",
+              "timedOut": false,
+              "duration": 141,
+              "state": null,
+              "speed": null,
+              "pass": false,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.quit();",
+              "err": {},
+              "uuid": "a9052e81-9864-40c4-9ecf-750ca1ea48e6",
+              "parentUUID": "1d060a44-8d01-4d67-9e6c-345188615a3d",
+              "isHook": true,
+              "skipped": false
+            }
+          ],
+          "tests": [
+            {
+              "title": "Login berhasil",
+              "fullTitle": "Login SauceDemo Test (Edge) Login berhasil",
+              "timedOut": false,
+              "duration": 384,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.findElement(By.id('user-name')).sendKeys('standard_user');\nawait driver.findElement(By.id('password')).sendKeys('secret_sauce');\nawait driver.findElement(By.id('login-button')).click();\nawait driver.wait(until.urlContains('inventory'), 5000);\nlet url = await driver.getCurrentUrl();\nassert.ok(url.includes('inventory'));",
+              "err": {},
+              "uuid": "317092a5-d7d7-4681-b3b1-0809b428818e",
+              "parentUUID": "1d060a44-8d01-4d67-9e6c-345188615a3d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Login gagal - password salah",
+              "fullTitle": "Login SauceDemo Test (Edge) Login gagal - password salah",
+              "timedOut": false,
+              "duration": 313,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.findElement(By.id('user-name')).sendKeys('standard_user');\nawait driver.findElement(By.id('password')).sendKeys('salah');\nawait driver.findElement(By.id('login-button')).click();\nlet errorEl = await driver.wait(\n    until.elementLocated(By.css('[data-test=\"error\"]')),\n    5000\n);\nlet error = await errorEl.getText();\nassert.ok(error.includes('Username and password'));",
+              "err": {},
+              "uuid": "7b373a7b-c5ed-46a8-8f37-42a9af4d9465",
+              "parentUUID": "1d060a44-8d01-4d67-9e6c-345188615a3d",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "Login gagal - tanpa input",
+              "fullTitle": "Login SauceDemo Test (Edge) Login gagal - tanpa input",
+              "timedOut": false,
+              "duration": 105,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "await driver.findElement(By.id('login-button')).click();\nlet errorEl = await driver.wait(\n    until.elementLocated(By.css('[data-test=\"error\"]')),\n    5000\n);\nlet error = await errorEl.getText();\nassert.ok(error.includes('Username is required'));",
+              "err": {},
+              "uuid": "17c7d74d-4107-407e-b7e5-c05846d9b704",
+              "parentUUID": "1d060a44-8d01-4d67-9e6c-345188615a3d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "317092a5-d7d7-4681-b3b1-0809b428818e",
+            "7b373a7b-c5ed-46a8-8f37-42a9af4d9465",
+            "17c7d74d-4107-407e-b7e5-c05846d9b704"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 802,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 30000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "10.8.2"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome-report",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "reports",
+        "reportFilename": "mochawesome-report",
+        "overwrite": "true",
+        "html": "true",
+        "json": "true"
+      },
+      "version": "6.3.2"
+    }
+  }
+}

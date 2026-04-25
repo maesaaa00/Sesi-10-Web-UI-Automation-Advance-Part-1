@@ -1,0 +1,16 @@
+{
+  "name": "tugas-sesi-10",
+  "version": "1.0.0",
+  "description": "Automation test",
+  "scripts": {
+    "testmaesa:mochawesome": "mocha test/untuk_test.js --reporter mochawesome --reporter-options reportDir=reports,reportFilename=mochawesome-report,overwrite=true,html=true,json=true",
+    "testmaesa:simple": "mocha test/untuk_test.js --reporter mocha-simple-html-reporter --reporter-options output=reports/simple-report.html",
+    "testmaesa": "npm run testmaesa:mochawesome && npm run testmaesa:simple"
+  },
+  "devDependencies": {
+    "mocha": "^10.8.2",
+    "mocha-simple-html-reporter": "^2.0.0",
+    "mochawesome": "^7.1.4",
+    "selenium-webdriver": "^4.43.0"
+  }
+}
